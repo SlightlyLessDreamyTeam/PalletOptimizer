@@ -1,10 +1,11 @@
 //using PackMan.Repositories;
 
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using PackMan.Data;
 using PackMan.Models;
-using Microsoft.AspNetCore.Identity;
+using PackMan.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,7 +27,9 @@ builder.Services.ConfigureApplicationCookie(options =>
   options.AccessDeniedPath = "/Login/Login";
 });
 
-//builder.Services.AddSingleton<IRepository, Repository>();
+builder.Services.AddScoped<IOrderRepository, OrderRepository>();
+builder.Services.AddScoped<IPalletRepository, PalletRepository>();
+builder.Services.AddScoped<IElementRepository, ElementRepository>();
 
 var app = builder.Build();
 

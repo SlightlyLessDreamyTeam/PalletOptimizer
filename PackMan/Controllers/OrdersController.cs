@@ -1,22 +1,21 @@
 using Microsoft.AspNetCore.Mvc;
 using PackMan.Models;
+using PackMan.Repositories;
 
 namespace PackMan.Controllers;
 
 public class OrdersController : Controller {
 
-  public IActionResult Orders() {
-    return View(GetOrders());
+  public readonly IOrderRepository _orderRepository;
+
+  public OrdersController(IOrderRepository orderRepository) {
+    _orderRepository = orderRepository;
   }
 
-  public List<Order> GetOrders() {
-    // Retrieve orders from the database or any other data source
-    List<Order> orders = new List<Order>
-    {
-        new Order { TransportOrderId = 1, RefOrderId = 1 },
-        new Order { TransportOrderId = 2, RefOrderId = 2 },
-        new Order { TransportOrderId = 3, RefOrderId = 3 }
-    };
-    return orders;
+  public IActionResult Orders() {
+
+    return View(_orderRepository.GetAllOrders());
   }
+
 }
+
