@@ -5,14 +5,13 @@
 <header>
   <nav class="navbar navbar-expand-lg navbar-light bg-light">
     <div class="container-fluid">
-            <a class="navbar-brand" asp-controller="Order" asp-action="Order">PackMan</a>
+            <a class="navbar-brand" asp-controller="Orders" asp-action="Orders">PackMan</a>
       <ul class="nav navbar-nav">
                 <li class="nav-item"><a class="nav-link" asp-controller="Orders" asp-action="Orders">Orders</a></li>
                 <li class="nav-item"><a class="nav-link" asp-controller="Import" asp-action="Import">Import</a></li>
                 <li class="nav-item"><a class="nav-link" asp-controller="Pallet" asp-action="Pallet">PalletHandeler</a></li>
-                <li class="nav-item"><a class="nav-link" asp-controller="Login" asp-action="Login">Login</a></li>
-                <li class="nav-item"><a class="nav-link" asp-controller="PackingGuide" asp-action="PackingGuide">PackingGuide</a></li>
-                </ul>
+                <li class="nav-item"><a class="nav-link" asp-controller="Settings" asp-action="Settings">Settings</a></li>
+                <li class="nav-item"><form asp-controller="Login" asp-action="Logout" method="post" class="d-inline"><button type="submit" class="nav-link btn btn-link">Log ud</button></form></li>
         </div>
     </nav>
 </header>

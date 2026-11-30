@@ -5,11 +5,16 @@ using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using PackMan.Data;
 using PackMan.Models;
+using Microsoft.AspNetCore.Identity;
 using PackMan.Repositories;
+using Microsoft.AspNetCore.Mvc.Authorization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+  options.Filters.Add(new AuthorizeFilter());
+});
 builder.Services.AddDbContext<PackManDbContext>(options =>
   options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
