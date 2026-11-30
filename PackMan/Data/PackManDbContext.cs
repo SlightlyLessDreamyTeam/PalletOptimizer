@@ -15,7 +15,7 @@ namespace PackMan.Data {
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<Pallet> Pallets => Set<Pallet>();
     public DbSet<Element> Elements => Set<Element>();
-    
+
 
     protected override void OnModelCreating(ModelBuilder modelBuilder) {
       base.OnModelCreating(modelBuilder);
@@ -29,14 +29,14 @@ namespace PackMan.Data {
 
       // Relationen mellem Order og Element
      // modelBuilder.Entity<Order>()
-      
-     
-      
+
+
+
 
       // Begrænsninger på Order
      //modelBuilder.Entity<Order>()
                                // NOT NULL
-    
+
 
       // Seed Data
       /*modelBuilder.Entity<Customer>().HasData(
@@ -49,6 +49,8 @@ namespace PackMan.Data {
 
       // Begrænsninger på Element
       modelBuilder.Entity<Element>(entity => {
+        entity.Property(e => e.ElementId).ValueGeneratedNever();
+
         entity.Property(e => e.Rotate).IsRequired();
         entity.Property(e => e.RequireSpecialPallet).IsRequired();
         entity.Property(e => e.Length).IsRequired();
@@ -76,7 +78,7 @@ namespace PackMan.Data {
 
       });
 
-   
+
     }
 
   }

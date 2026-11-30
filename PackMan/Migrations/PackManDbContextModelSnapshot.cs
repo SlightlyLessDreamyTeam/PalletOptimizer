@@ -223,10 +223,7 @@ namespace PackMan.Migrations
             modelBuilder.Entity("PackMan.Models.Element", b =>
                 {
                     b.Property<int>("ElementId")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ElementId"));
 
                     b.Property<string>("Brand")
                         .IsRequired()

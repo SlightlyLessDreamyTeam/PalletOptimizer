@@ -1,15 +1,16 @@
 using System.Xml;
 using Microsoft.AspNetCore.Mvc;
 using PackMan.Models;
+using PackMan.Repositories;
 
 namespace PackMan.Controllers;
 
 public class ImportController : Controller {
-  // private readonly IRepository _repository;
-  //
-  // public ImportController(IRepository repository) {
-  //   _repository = repository;
-  // }
+  private readonly IOrderRepository _repository;
+
+  public ImportController(IOrderRepository repository) {
+    _repository = repository;
+  }
 
   public IActionResult Import() {
     return View();
@@ -30,98 +31,104 @@ public class ImportController : Controller {
 
       using XmlReader reader = XmlReader.Create(file.OpenReadStream(), settings);
       SaveOrders(reader);
-      }
+    }
     catch (IOException) {
       Console.WriteLine("Could not read XMLfile");
     }
 
-      ViewData["Message"] = $"Ordrer fra filen '{file.FileName}' er blevet tilføjet.";
+    ViewData["Message"] = $"Ordrer fra filen '{file.FileName}' er blevet tilføjet.";
     return RedirectToAction("Orders", "Orders");
   }
 
-  public bool SaveOrders(XmlReader reader)
-    {
-        Order? currentOrder = null;
-        Element? currentElement = null;
 
-        reader.MoveToContent();
+  public bool SaveOrders(XmlReader reader) {
+    Order? currentOrder = null;
+    Element? currentElement = null;
 
-        while (reader.Read())
-        {
-            if (reader.NodeType == XmlNodeType.Element)
-            {
-                switch (reader.Name)
-                {
-                    case "Order":
-                        currentOrder = new Order
-                        {
-                            RefOrderId = int.Parse(
-                                reader.GetAttribute("RefOrderId")!)
-                        };
-                        break;
+    reader.MoveToContent();
 
-                    case "Element":
-                        currentElement = new Element();
-                        break;
+    while (!reader.EOF) {
+      if (reader.NodeType == XmlNodeType.Element) {
+        switch (reader.Name) {
+          case "Order":
+            currentOrder = new Order {
+              RefOrderId = int.Parse(
+                reader.GetAttribute("RefOrderId")!)
+            };
+            break;
 
-                    case "ElementId":
-                        currentElement!.ElementId = reader.ReadElementContentAsInt();
-                        break;
+          case "Element":
+            currentElement = new Element();
+            break;
 
-                    case "Rotate":
-                        currentElement!.Rotate =
-                            Enum.Parse<Element.RotateableEnum>(
-                                reader.ReadElementContentAsString());
-                        break;
+          case "ElementId":
+            currentElement!.ElementId =
+              reader.ReadElementContentAsInt();
+            continue;
 
-                    case "RequireSpecialPallet":
-                        currentElement!.RequireSpecialPallet =
-                            reader.ReadElementContentAsBoolean();
-                        break;
+          case "Rotate":
+            currentElement!.Rotate =
+              Enum.Parse<Element.RotateableEnum>(
+                reader.ReadElementContentAsString(),
+                ignoreCase: true);
+            continue;
 
-                    case "Length":
-                        currentElement!.Length = reader.ReadElementContentAsInt();
-                        break;
+          case "RequireSpecialPallet":
+            currentElement!.RequireSpecialPallet =
+              reader.ReadElementContentAsBoolean();
+            continue;
 
-                    case "Width":
-                        currentElement!.Width = reader.ReadElementContentAsInt();
-                        break;
+          case "Length":
+            currentElement!.Length =
+              reader.ReadElementContentAsInt();
+            continue;
 
-                    case "Height":
-                        currentElement!.Height = reader.ReadElementContentAsInt();
-                        break;
+          case "Width":
+            currentElement!.Width =
+              reader.ReadElementContentAsInt();
+            continue;
 
-                    case "Weight":
-                        currentElement!.Weight = reader.ReadElementContentAsInt();
-                        break;
+          case "Height":
+            currentElement!.Height =
+              reader.ReadElementContentAsInt();
+            continue;
 
-                    case "Series":
-                        currentElement!.Series = reader.ReadElementContentAsString();
-                        break;
+          case "Weight":
+            currentElement!.Weight =
+              reader.ReadElementContentAsInt();
+            continue;
 
-                    case "Brand":
-                        currentElement!.Brand = reader.ReadElementContentAsString();
-                        break;
-                }
-            }
-            else if (reader.NodeType == XmlNodeType.EndElement)
-            {
-                if (reader.Name == "Element" && currentElement != null)
-                {
-                    currentOrder!.Elements.Add(currentElement);
-                    currentElement = null;
-                }
+          case "Series":
+            currentElement!.Series =
+              reader.ReadElementContentAsString();
+            continue;
 
-                if (reader.Name == "Order" && currentOrder != null)
-                {
-                  Console.WriteLine("orderready to be saved");
-                    // TODO: Save currentOrder to database using Entity Framework.
+          case "Brand":
+            currentElement!.Brand =
+              reader.ReadElementContentAsString();
+            continue;
+        }
+      }
+      else if (reader.NodeType == XmlNodeType.EndElement) {
+        if (reader.Name == "Element" &&
+            currentElement != null) {
+          currentOrder!.Elements.Add(currentElement);
 
-                    currentOrder = null;
-                }
-            }
+          currentElement = null;
         }
 
-        return true;
+        if (reader.Name == "Order" &&
+            currentOrder != null) {
+
+            _repository.AddOrder(currentOrder);
+
+          currentOrder = null;
+        }
+      }
+
+      reader.Read();
     }
+
+    return true;
+  }
 }
