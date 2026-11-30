@@ -32,6 +32,21 @@ builder.Services.AddScoped<IPalletRepository, PalletRepository>();
 
 var app = builder.Build();
 
+//DETTE ER EN TEST PERSON. 
+if (app.Environment.IsDevelopment()) {
+  using var scope = app.Services.CreateScope();
+  var userManager = scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>();
+
+  if (await userManager.FindByEmailAsync("admin@admin.dk") == null) {
+    var testUser = new AppUser {
+      UserName = "admin@admin.dk",
+      Email = "admin@admin.dk"
+    };
+    await userManager.CreateAsync(testUser, "Admin123");
+  }
+}
+//DETTE ER EN TEST PERSON.
+
 app.UseRouting();
 
 app.UseAuthentication();
