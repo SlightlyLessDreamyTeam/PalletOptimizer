@@ -9,7 +9,10 @@ using PackMan.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+  options.Filters.Add(new AuthorizeFilter());
+});
 builder.Services.AddDbContext<PackManDbContext>(options =>
   options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
