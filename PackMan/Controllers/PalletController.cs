@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using PackMan.Data;
 using PackMan.Models;
 using PackMan.Repositories;
+using System.ComponentModel.DataAnnotations;
 using static PackMan.Models.Pallet;
 namespace PackMan.Controllers;
 
@@ -17,6 +18,31 @@ public class PalletController : Controller {
   public IActionResult Pallet() {
     IEnumerable<Pallet> pallets = _palletRepo.GetAllPallets();
     return View(pallets);
+  }
+
+  [HttpGet]
+  public IActionResult Create() {
+    return View(new PalletFormViewModel());
+  }
+
+  [HttpPost]
+  public IActionResult Create(PalletFormViewModel model) {
+    if (!ModelState.IsValid)
+      return View(model);
+
+    Pallet pallet = new Pallet {
+      palletType = model.palletType,
+      length = model.length,
+      width = model.width,
+      Weight = model.Weight,
+      MaxWeight = model.MaxWeight,
+      Overhang = model.Overhang,
+      isActive = model.isActive,
+      Description = model.Description
+    };
+    _palletRepo.AddPallet(pallet);
+
+    return RedirectToAction(nameof(Pallet));
   }
   
   [HttpGet]
@@ -33,6 +59,7 @@ public class PalletController : Controller {
       length = pallet.length,
       width = pallet.width,
       Weight = pallet.Weight,
+      MaxWeight= pallet.MaxWeight,
       Overhang = pallet.Overhang,
       isActive = pallet.isActive,
       Description = pallet.Description
@@ -55,6 +82,7 @@ public class PalletController : Controller {
     pallet.length = model.length;
     pallet.width = model.width;
     pallet.Weight = model.Weight;
+    pallet.MaxWeight = model.MaxWeight;
     pallet.Overhang = model.Overhang;
     pallet.isActive = model.isActive;
     pallet.Description = model.Description;
