@@ -1,0 +1,128 @@
+Login i SQL Server
+
+Localhost,1444
+Bruger sa
+Password: YourStrong!Passw0rd
+
+USE [PackManDatabase];
+GO
+
+BEGIN TRY
+    BEGIN TRANSACTION;
+
+    -- ORDERS
+    DECLARE @OrderMap TABLE (
+        RefOrderId INT,
+        TransportOrderId INT
+    );
+
+    INSERT INTO dbo.Orders (RefOrderId)
+    OUTPUT inserted.RefOrderId, inserted.TransportOrderId
+    INTO @OrderMap
+    VALUES
+    (10001),
+    (10002),
+    (10003),
+    (10004),
+    (10005);
+
+
+    -- ELEMENTS
+    DECLARE @ElementSeed TABLE (
+        RefOrderId INT,
+        Rotate INT,
+        RequireSpecialPallet BIT,
+        Length INT,
+        Width INT,
+        Height INT,
+        Weight INT,
+        Series NVARCHAR(100),
+        Brand NVARCHAR(100)
+    );
+
+    INSERT INTO @ElementSeed VALUES
+
+    -- Order 1
+    (10001, 0, 0, 120, 80, 60, 25, 'A100', 'Bosch'),
+    (10001, 1, 0, 100, 60, 40, 18, 'A101', 'Bosch'),
+    (10001, 2, 0, 80, 80, 50, 32, 'B200', 'Siemens'),
+
+    -- Order 2
+    (10002, 0, 0, 150, 100, 80, 45, 'C300', 'Samsung'),
+    (10002, 1, 0, 60, 40, 30, 12, 'C301', 'Samsung'),
+    (10002, 0, 0, 90, 50, 50, 20, 'C302', 'LG'),
+
+    -- Order 3
+    (10003, 1, 1, 200, 120, 100, 80, 'D400', 'Electrolux'),
+    (10003, 0, 0, 100, 100, 70, 35, 'D401', 'Electrolux'),
+
+    -- Order 4
+    (10004, 0, 0, 40, 40, 40, 8, 'E500', 'Philips'),
+    (10004, 2, 0, 50, 30, 20, 5, 'E501', 'Philips'),
+    (10004, 1, 0, 70, 50, 40, 15, 'E502', 'Sony'),
+    (10004, 0, 0, 80, 60, 50, 22, 'E503', 'Sony'),
+
+    -- Order 5
+    (10005, 1, 1, 180, 100, 90, 65, 'F600', 'Miele'),
+    (10005, 0, 0, 120, 80, 70, 40, 'F601', 'Miele');
+
+
+    INSERT INTO dbo.Elements (
+        TransportOrderId,
+        Rotate,
+        RequireSpecialPallet,
+        Length,
+        Width,
+        Height,
+        Weight,
+        Series,
+        Brand
+    )
+    SELECT
+        om.TransportOrderId,
+        es.Rotate,
+        es.RequireSpecialPallet,
+        es.Length,
+        es.Width,
+        es.Height,
+        es.Weight,
+        es.Series,
+        es.Brand
+    FROM @ElementSeed es
+    INNER JOIN @OrderMap om
+        ON es.RefOrderId = om.RefOrderId;
+
+
+    -- PALLETS
+    INSERT INTO dbo.Pallets (
+        Description,
+        length,
+        width,
+        palletType,
+        Weight,
+        MaxWeight,
+        Overhang,
+        AirBetweenElements,
+        isActive
+    )
+    VALUES
+    ('Standard europalle', 120, 80, 1, 25, 1000, 0, 2, 1),
+    ('Stor træpalle', 120, 100, 0, 30, 1500, 5, 2, 1),
+    ('Aluminiumspalle', 200, 120, 2, 40, 2000, 0, 5, 1);
+
+
+    COMMIT TRANSACTION;
+
+    PRINT 'Seeddata indsat korrekt!';
+
+END TRY
+
+BEGIN CATCH
+
+    IF @@TRANCOUNT > 0
+        ROLLBACK TRANSACTION;
+
+    PRINT 'Fejl ved indsættelse:';
+    PRINT ERROR_MESSAGE();
+
+END CATCH;
