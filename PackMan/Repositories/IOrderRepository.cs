@@ -2,7 +2,7 @@ using PackMan.Models;
 
 namespace PackMan.Repositories {
   public interface IOrderRepository {
-
+    List<Order> GetAllOrders();
     Order? GetOrderById(int id);
     void AddOrder(Order order);
     void UpdateOrder(Order order);
