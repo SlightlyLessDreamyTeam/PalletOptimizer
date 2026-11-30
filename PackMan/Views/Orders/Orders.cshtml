@@ -24,7 +24,9 @@
                     <td>@Order.RefOrderId</td>
                     <td>
                        
-                        <a asp-action="PackingGuide" asp-route-id="@Order.TransportOrderId" class="btn btn-primary btn-lg">Pak</a>
+                        <a asp-controller="PackingGuide" asp-action="PackingGuide" asp-route-id="@Order.TransportOrderId" class="btn btn-primary btn-lg">Pak</a>
+                        <a asp-controller="Settings" asp-action="Settings" asp-route-id="@Order.TransportOrderId" class="btn btn-primary btn-lg">Settings</a>
+
                     </td>
                 </tr>
             }

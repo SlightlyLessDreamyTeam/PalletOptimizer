@@ -1,14 +1,20 @@
 //using PackMan.Repositories;
 
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using PackMan.Data;
 using PackMan.Models;
 using Microsoft.AspNetCore.Identity;
+using PackMan.Repositories;
+using Microsoft.AspNetCore.Mvc.Authorization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+  options.Filters.Add(new AuthorizeFilter());
+});
 builder.Services.AddDbContext<PackManDbContext>(options =>
   options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
@@ -26,9 +32,26 @@ builder.Services.ConfigureApplicationCookie(options =>
   options.AccessDeniedPath = "/Login/Login";
 });
 
-//builder.Services.AddSingleton<IRepository, Repository>();
+builder.Services.AddScoped<IOrderRepository, OrderRepository>();
+builder.Services.AddScoped<IPalletRepository, PalletRepository>();
+builder.Services.AddScoped<IElementRepository, ElementRepository>();
 
 var app = builder.Build();
+
+//DETTE ER EN TEST PERSON. 
+if (app.Environment.IsDevelopment()) {
+  using var scope = app.Services.CreateScope();
+  var userManager = scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>();
+
+  if (await userManager.FindByEmailAsync("admin@admin.dk") == null) {
+    var testUser = new AppUser {
+      UserName = "admin@admin.dk",
+      Email = "admin@admin.dk"
+    };
+    await userManager.CreateAsync(testUser, "Admin123");
+  }
+}
+//DETTE ER EN TEST PERSON.
 
 app.UseRouting();
 
