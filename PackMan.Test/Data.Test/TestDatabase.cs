@@ -14,7 +14,7 @@ namespace PackMan.Test.Data.Test {
       var context = new PackManDbContext(options);
 
       context.Database.EnsureDeleted();
-      context.Database.Migrate();
+      context.Database.Migrate();             //Testen risikerer at fejle hvis databasen cleares, så det skal tages stilling til senere
 
       return context;
     }
