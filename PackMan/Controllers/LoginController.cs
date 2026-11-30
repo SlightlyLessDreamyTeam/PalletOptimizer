@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using PackMan.Models;
@@ -5,6 +6,7 @@ using PackMan.ViewModels;
 
 namespace PackMan.Controllers;
 
+[AllowAnonymous]
 public class LoginController : Controller {
 
   private readonly SignInManager<AppUser> _signInManager;
@@ -15,6 +17,10 @@ public class LoginController : Controller {
 
   [HttpGet]
   public IActionResult Login() {
+    if (User.Identity?.IsAuthenticated == true) {
+      return RedirectToAction("Orders", "Orders");
+    }
+
     return View(new LoginViewModel());
   }
 
