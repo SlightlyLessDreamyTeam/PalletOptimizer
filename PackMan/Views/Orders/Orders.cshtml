@@ -1,10 +1,16 @@
 @{
     ViewData["Title"] = "Orders";
- 
+
  }
 
 <div>
   <h1>Velkommen til PackMan-Orders</h1>
+</div>
+
+<div>
+  @if (TempData["Message"] != null) {
+    <div class="alert alert-success">@TempData["Message"]</div>
+  }
 </div>
 
 <div>
@@ -13,7 +19,7 @@
         <thead>
             <th>Id</th>
             <th>Reference ordrenummer</th>
-            <th>Actions</th> 
+            <th>Actions</th>
         </thead>
 
         <tbody>
@@ -23,7 +29,7 @@
                     <td>@Order.TransportOrderId</td>
                     <td>@Order.RefOrderId</td>
                     <td>
-                       
+
                         <a asp-controller="PackingGuide" asp-action="PackingGuide" asp-route-id="@Order.TransportOrderId" class="btn btn-primary btn-lg">Pak</a>
                         <a asp-controller="Settings" asp-action="Settings" asp-route-id="@Order.TransportOrderId" class="btn btn-primary btn-lg">Settings</a>
 

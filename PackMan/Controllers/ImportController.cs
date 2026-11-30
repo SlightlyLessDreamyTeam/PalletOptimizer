@@ -33,10 +33,11 @@ public class ImportController : Controller {
       SaveOrders(reader);
     }
     catch (IOException) {
-      Console.WriteLine("Could not read XMLfile");
+      ViewData["ErrorMessage"] = "Kunne ikke læse fil";
+      return View();
     }
 
-    ViewData["Message"] = $"Ordrer fra filen '{file.FileName}' er blevet tilføjet.";
+    TempData["Message"] = $"Ordrer fra filen '{file.FileName}' er blevet tilføjet.";
     return RedirectToAction("Orders", "Orders");
   }
 
