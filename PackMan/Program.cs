@@ -6,6 +6,7 @@ using PackMan.Data;
 using PackMan.Models;
 using Microsoft.AspNetCore.Identity;
 using PackMan.Repositories;
+using Microsoft.AspNetCore.Mvc.Authorization;
 
 var builder = WebApplication.CreateBuilder(args);
 
