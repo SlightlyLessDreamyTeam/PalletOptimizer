@@ -19,7 +19,6 @@ public class ImportController : Controller {
   [HttpPost]
   public IActionResult Import(IFormFile file) {
     if (file is null || file.Length == 0) {
-      // TODO: create IsXML(file) helper method and add !IsXML(file) to guard clause
       ViewData["ErrorMessage"] = "Vælg en XML-fil, for at importere indholdet";
       return View();
     }
@@ -30,7 +29,15 @@ public class ImportController : Controller {
       settings.IgnoreWhitespace = true;
 
       using XmlReader reader = XmlReader.Create(file.OpenReadStream(), settings);
-      SaveOrders(reader);
+      if (!SaveOrders(reader)){
+        ViewData["ErrorMessage"] = "En eller flere ordrer blev ikke tilføjet, da de allerede eksisterer eller der var en fejl i filens format";
+        return View();
+      }
+
+    }
+    catch (XmlException) {
+      ViewData["ErrorMessage"] = "Kunne ikke læse fil - tjek at filen er filnavn.xml med korrekt formateret indhold af Ordrer";
+      return View();
     }
     catch (IOException) {
       ViewData["ErrorMessage"] = "Kunne ikke læse fil";
@@ -121,7 +128,9 @@ public class ImportController : Controller {
         if (reader.Name == "Order" &&
             currentOrder != null) {
 
-            _repository.AddOrder(currentOrder);
+          if (!_repository.AddOrder(currentOrder)) {
+            return false;
+          }
 
           currentOrder = null;
         }
