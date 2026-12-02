@@ -18,9 +18,18 @@ namespace PackMan.Repositories {
       return _context.Orders.FirstOrDefault(o => o.TransportOrderId == id);
     }
 
-    public void AddOrder(Order order) {
-      _context.Orders.Add(order);
-      _context.SaveChanges();
+    public bool AddOrder(Order order) {
+      try {
+        _context.Orders.Add(order);
+        _context.SaveChanges();
+
+        return true;
+      }
+      catch (Exception)
+      {
+        return false;
+      }
+
     }
 
     public void UpdateOrder(Order order) {
@@ -36,6 +45,6 @@ namespace PackMan.Repositories {
       }
     }
 
-    
+
   }
 }
