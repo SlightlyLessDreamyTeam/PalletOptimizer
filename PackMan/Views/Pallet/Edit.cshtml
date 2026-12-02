@@ -9,13 +9,9 @@
   <h1>Rediger palle</h1>
 </div>
 
-<div>
-  <a asp-controller="Orders" asp-action="Orders" class="btn btn-primary">go to orders</a>
-</div>
-
-<div class="Row">
+<div class="container mt-4">
   <div class="Col-md-6">
-    <form asp-controller="Pallet" asp-action="Edit">
+    <form asp-controller="Pallet" asp-action="Edit" method="post">
 
       <input type="hidden" asp-for="Id" />
 
@@ -72,7 +68,7 @@
       </div>
 
       <button type="submit" class="btn btn-primary">Gem</button>
-
+      <a asp-controller="Pallet asp-action="Pallet" class="btn btn-secondary">Annullér</a>
     </form>
   </div>
 </div>

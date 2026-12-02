@@ -43,8 +43,8 @@
         <td>@p.isActive</td>
         <td>@p.Description</td>
         <td>
-          <a asp-controller="PalletController" asp-action="Edit" class="btn btn-warning">Rediger</a>
-          <a asp-controller="PalletController" asp-action="Delete" class="btn btn-danger">Slet</a>
+          <a asp-controller="Pallet" asp-action="Edit" asp-route-id="@p.Id" class="btn btn-warning">Rediger</a>
+          <a asp-controller="Pallet" asp-action="Delete" asp-route-id="@p.Id" class="btn btn-danger">Slet</a>
         </td>
       </tr>
      }
