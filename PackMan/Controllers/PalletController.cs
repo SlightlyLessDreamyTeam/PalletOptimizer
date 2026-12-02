@@ -91,5 +91,12 @@ public class PalletController : Controller {
 
     return RedirectToAction(nameof(Pallet));
   }
+
+  [HttpGet]
+  public IActionResult Delete(int id) {
+    _palletRepo.DeletePallet(id);
+    return RedirectToAction(nameof(Pallet));
+  }
+
   
 }
