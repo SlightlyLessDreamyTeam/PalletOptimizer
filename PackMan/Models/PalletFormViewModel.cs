@@ -10,10 +10,13 @@ namespace PackMan.Models;
     public Pallet.PalletType palletType {  get; set; }
 
     [Required(ErrorMessage = "Er påkrævet.")]
-    public int length { get; set; }
+    public int Length { get; set; }
 
     [Required(ErrorMessage = "Er påkrævet.")]
-    public int width { get; set; }
+    public int Width { get; set; }
+
+    [Required(ErrorMessage = "Er påkrævet.")]
+    public int Height { get; set; }
 
     [Required(ErrorMessage = "Er påkrævet.")]
     public int Weight { get; set; }
@@ -21,11 +24,14 @@ namespace PackMan.Models;
     [Required(ErrorMessage = "Er påkrævet.")]
     public int MaxWeight { get; set; }
 
+    [Required(ErrorMessage = "Er påkrævet.")]
+    public int MaxHeight { get; set; }
+
     [Required(ErrorMessage = "Er påkrævet")]
     public int Overhang {  get; set; }
 
     [Required(ErrorMessage = "Er påkrævet.")]
-    public bool isActive { get; set; }
+    public bool IsActive { get; set; }
 
     [StringLength(300, ErrorMessage = "Beskrivelse må max. indholde 300 tegn")]
     public string Description { get; set; } = string.Empty;
