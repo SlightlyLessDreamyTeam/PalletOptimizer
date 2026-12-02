@@ -69,9 +69,11 @@ namespace PackMan.Data {
         entity.Property(p => p.Description).IsRequired().HasMaxLength(300);
         entity.Property(p => p.length).IsRequired();
         entity.Property(p => p.width).IsRequired();
+        entity.Property(p => p.height).IsRequired();
         entity.Property(p => p.palletType).IsRequired();
         entity.Property(p => p.Weight).IsRequired();
         entity.Property(p => p.MaxWeight).IsRequired();
+        entity.Property(p => p.MaxHeight).IsRequired();
         entity.Property(p => p.Overhang).IsRequired();
         entity.Property(p => p.AirBetweenElements).IsRequired();
         entity.Property(p => p.isActive).IsRequired();

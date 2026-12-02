@@ -295,6 +295,9 @@ namespace PackMan.Migrations
                         .HasMaxLength(300)
                         .HasColumnType("nvarchar(300)");
 
+                    b.Property<int>("MaxHeight")
+                        .HasColumnType("int");
+
                     b.Property<int>("MaxWeight")
                         .HasColumnType("int");
 
@@ -302,6 +305,9 @@ namespace PackMan.Migrations
                         .HasColumnType("int");
 
                     b.Property<int>("Weight")
+                        .HasColumnType("int");
+
+                    b.Property<int>("height")
                         .HasColumnType("int");
 
                     b.Property<bool>("isActive")
