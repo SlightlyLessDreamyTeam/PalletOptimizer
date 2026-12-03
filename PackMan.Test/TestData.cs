@@ -14,14 +14,14 @@ namespace PackMan.Test {
     public static Pallet CreatePallet() {
       return new Pallet {
         Description = "Standard Pallet",
-        length = 120,
-        width = 80,
-        palletType = Pallet.PalletType.wood,
+        Length = 120,
+        Width = 80,
+        
         Weight = 25,
         MaxWeight = 1000,
         Overhang = 0,
         AirBetweenElements = 10,
-        isActive = true
+        IsActive = true
       };
     }
 
