@@ -67,16 +67,16 @@ namespace PackMan.Data {
       // Begrænsninger på Pallet
       modelBuilder.Entity<Pallet>(entity => {
         entity.Property(p => p.Description).IsRequired().HasMaxLength(300);
-        entity.Property(p => p.length).IsRequired();
-        entity.Property(p => p.width).IsRequired();
-        entity.Property(p => p.height).IsRequired();
+        entity.Property(p => p.Length).IsRequired();
+        entity.Property(p => p.Width).IsRequired();
+        entity.Property(p => p.Height).IsRequired();
         entity.Property(p => p.palletType).IsRequired();
         entity.Property(p => p.Weight).IsRequired();
         entity.Property(p => p.MaxWeight).IsRequired();
         entity.Property(p => p.MaxHeight).IsRequired();
         entity.Property(p => p.Overhang).IsRequired();
         entity.Property(p => p.AirBetweenElements).IsRequired();
-        entity.Property(p => p.isActive).IsRequired();
+        entity.Property(p => p.IsActive).IsRequired();
 
       });
 

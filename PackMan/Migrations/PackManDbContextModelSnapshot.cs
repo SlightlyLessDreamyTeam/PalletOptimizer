@@ -295,6 +295,15 @@ namespace PackMan.Migrations
                         .HasMaxLength(300)
                         .HasColumnType("nvarchar(300)");
 
+                    b.Property<int>("Height")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Length")
+                        .HasColumnType("int");
+
                     b.Property<int>("MaxHeight")
                         .HasColumnType("int");
 
@@ -307,19 +316,10 @@ namespace PackMan.Migrations
                     b.Property<int>("Weight")
                         .HasColumnType("int");
 
-                    b.Property<int>("height")
-                        .HasColumnType("int");
-
-                    b.Property<bool>("isActive")
-                        .HasColumnType("bit");
-
-                    b.Property<int>("length")
+                    b.Property<int>("Width")
                         .HasColumnType("int");
 
                     b.Property<int>("palletType")
-                        .HasColumnType("int");
-
-                    b.Property<int>("width")
                         .HasColumnType("int");
 
                     b.HasKey("Id");

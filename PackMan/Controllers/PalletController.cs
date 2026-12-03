@@ -32,12 +32,12 @@ public class PalletController : Controller {
 
     Pallet pallet = new Pallet {
       palletType = model.palletType,
-      length = model.length,
-      width = model.width,
+      Length = model.Length,
+      Width = model.Width,
       Weight = model.Weight,
       MaxWeight = model.MaxWeight,
       Overhang = model.Overhang,
-      isActive = model.isActive,
+      IsActive = model.IsActive,
       Description = model.Description
     };
     _palletRepo.AddPallet(pallet);
@@ -56,12 +56,14 @@ public class PalletController : Controller {
     PalletFormViewModel model = new PalletFormViewModel {
       Id = pallet.Id,
       palletType = pallet.palletType,
-      length = pallet.length,
-      width = pallet.width,
+      Length = pallet.Length,
+      Width = pallet.Width,
+      Height = pallet.Height,
       Weight = pallet.Weight,
-      MaxWeight= pallet.MaxWeight,
+      MaxWeight = pallet.MaxWeight,
+      MaxHeight = pallet.MaxHeight,
       Overhang = pallet.Overhang,
-      isActive = pallet.isActive,
+      IsActive = pallet.IsActive,
       Description = pallet.Description
     };
       return View(model);
@@ -79,12 +81,14 @@ public class PalletController : Controller {
     }
     //Igen måske Flemses Copy metode?
     pallet.palletType = model.palletType;
-    pallet.length = model.length;
-    pallet.width = model.width;
+    pallet.Length = model.Length;
+    pallet.Width = model.Width;
+    pallet.Height = model.Height;
     pallet.Weight = model.Weight;
     pallet.MaxWeight = model.MaxWeight;
+    pallet.MaxHeight = model.MaxHeight;
     pallet.Overhang = model.Overhang;
-    pallet.isActive = model.isActive;
+    pallet.IsActive = model.IsActive;
     pallet.Description = model.Description;
 
       _palletRepo.UpdatePallet(pallet);
@@ -95,8 +99,8 @@ public class PalletController : Controller {
   [HttpGet]
   public IActionResult Delete(int id) {
     _palletRepo.DeletePallet(id);
+
     return RedirectToAction(nameof(Pallet));
   }
-
   
 }

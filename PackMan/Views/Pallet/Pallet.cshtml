@@ -23,8 +23,10 @@
         <th>Palletype</th>
         <th>Længde</th>
         <th>Bredde</th>
+        <th>Højde</th>
         <th>Vægt</th>
         <th>Max vægt</th>
+        <th>Max højde</th>
         <th>Overmål</th>
         <th>Status</th>
         <th>Beskrivelse</th>
@@ -35,12 +37,13 @@
     @foreach (Pallet p in Model) {
       <tr>
         <td> @p.palletType</td>
-        <td>@p.length</td>
-        <td>@p.width</td>
+        <td>@p.Length</td>
+        <td>@p.Width</td>
+        <td>@p.Height</td>
         <td>@p.Weight</td>
         <td>@p.MaxWeight</td>
         <td>@p.Overhang</td>
-        <td>@p.isActive</td>
+        <td>@p.IsActive</td>
         <td>@p.Description</td>
         <td>
           <a asp-controller="Pallet" asp-action="Edit" asp-route-id="@p.Id" class="btn btn-warning">Rediger</a>
