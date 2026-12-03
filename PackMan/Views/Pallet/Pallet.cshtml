@@ -9,10 +9,6 @@
   <h1>Velkommen til PackMan-Pallet</h1>
 </div>
 
-<div>
-  <a asp-controller="Orders" asp-action="Orders" class="btn btn-primary">go to orders</a>
-</div>
-
 <div class="d-flex justify-content-end mb-3">
     <a asp-controller="Pallet" asp-action="Create" class="btn btn-primary">+ Opret ny palle</a>
 </div>
@@ -42,6 +38,7 @@
         <td>@p.Height</td>
         <td>@p.Weight</td>
         <td>@p.MaxWeight</td>
+        <td>@p.MaxHeight</td>
         <td>@p.Overhang</td>
         <td>@p.IsActive</td>
         <td>@p.Description</td>

@@ -35,7 +35,9 @@ public class PalletController : Controller {
       Length = model.Length,
       Width = model.Width,
       Weight = model.Weight,
+      Height = model.Height,
       MaxWeight = model.MaxWeight,
+      MaxHeight = model.MaxWeight,
       Overhang = model.Overhang,
       IsActive = model.IsActive,
       Description = model.Description
