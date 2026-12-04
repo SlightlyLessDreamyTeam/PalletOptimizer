@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using PackMan.Algorithm;
 using PackMan.Models;
 using PackMan.Repositories;
 
@@ -13,7 +14,15 @@ public class PackingGuideController : Controller {
   }
 
   public IActionResult PackingGuide(int id) {
-    Order order = _orderRepository.GetOrderById(id);  
-    return View(order);
+    Order order = _orderRepository.GetOrderByIdWithElements(id);
+
+    ViewData["OrderNumber"] = order.TransportOrderId;
+
+    Console.WriteLine("elementer i order er " + order.Elements.Count);
+
+    //Vi burde gøre generering af pallepakningsplan til en funktion tilhørende order eller er det mere objektorienteret end MVC?
+    IAlgorithm PalletPackingPlanGenerator = new Sorting();
+
+    return View(PalletPackingPlanGenerator.Run(order.Elements.ToList()));
   }
 }
