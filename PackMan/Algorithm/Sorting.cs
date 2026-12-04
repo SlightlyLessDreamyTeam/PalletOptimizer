@@ -32,23 +32,26 @@ public class Sorting : IAlgorithm {
       return elements;
     }
 
-  public List<(int PalleTypeId, List<Element>)> Run(List<Element> elements) {
-    //proff of concept - fakes a result from order
-    List<(int PalleTypeId, List<Element>)> result = new List<(int PalleTypeId, List<Element>)>();
-    int palletTypeId = 7;
-    int elementIndex = 0;
-    List<Element> currentElements = new List<Element>();
+  public List<(int PalleTypeId, List<Element>)> Run(List<Element> elements)
+  {
+    List<(int PalleTypeId, List<Element> Elements)> result = new();
 
-    foreach  (Element element in elements) {
-      if (elementIndex == 3) {
-        elementIndex = 0;
-        result.Add((palletTypeId, currentElements));
-      }
+    int palletTypeId = 7;
+    List<Element> currentElements = new();
+
+    foreach (Element element in elements)
+    {
       currentElements.Add(element);
-      elementIndex++;
+
+      if (currentElements.Count == 3)
+      {
+        result.Add((palletTypeId, currentElements));
+        currentElements = new List<Element>();
+      }
     }
 
-    if (currentElements.Count != 0) {
+    if (currentElements.Count > 0)
+    {
       result.Add((palletTypeId, currentElements));
     }
 

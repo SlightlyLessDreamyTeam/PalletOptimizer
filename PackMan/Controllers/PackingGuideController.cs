@@ -14,7 +14,8 @@ public class PackingGuideController : Controller {
   }
 
   public IActionResult PackingGuide(int id) {
-    Order order = _orderRepository.GetOrderById(id);
+    Order order = _orderRepository.GetOrderByIdWithElements(id);
+
     ViewData["OrderNumber"] = order.TransportOrderId;
 
     Console.WriteLine("elementer i order er " + order.Elements.Count);
