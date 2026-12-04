@@ -81,9 +81,10 @@ public class ImportController : Controller {
                 ignoreCase: true);
             continue;
 
-          case "RequireSpecialPallet":
-            currentElement!.RequireSpecialPallet =
-              reader.ReadElementContentAsBoolean();
+          case "PalletType":
+            currentElement!.palletType =
+              Enum.Parse<Element.PalletType>(
+                reader.ReadElementContentAsString());
             continue;
 
           case "Length":

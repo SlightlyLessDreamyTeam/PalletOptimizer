@@ -28,7 +28,7 @@ namespace PackMan.Test {
     public static Element CreateElement(Order order) {
       return new Element {
         Rotate = Element.RotateableEnum.yes,
-        RequireSpecialPallet = false,
+        //RequireSpecialPallet = false,
         Length = 10,
         Width = 20,
         Height = 30,
