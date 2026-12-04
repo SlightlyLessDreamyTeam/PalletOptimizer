@@ -1,3 +1,5 @@
+using static PackMan.Models.Pallet;
+
 namespace PackMan.Models;
 
 public class Element {
@@ -6,9 +8,10 @@ public class Element {
 
   public RotateableEnum Rotate { get; set; }
 
-  public bool RequireSpecialPallet {
-    get; set;
-  } = false;
+  public PalletType palletType { get; set; }
+
+  public enum PalletType { wood, euro, alu }
+
   public int Length { get; set; }
 
   public int Width { get; set; }

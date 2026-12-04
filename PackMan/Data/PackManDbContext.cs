@@ -52,7 +52,7 @@ namespace PackMan.Data {
         entity.Property(e => e.ElementId).ValueGeneratedNever();
 
         entity.Property(e => e.Rotate).IsRequired();
-        entity.Property(e => e.RequireSpecialPallet).IsRequired();
+        entity.Property(e => e.palletType).IsRequired();
         entity.Property(e => e.Length).IsRequired();
         entity.Property(e => e.Width).IsRequired();
         entity.Property(e => e.Height).IsRequired();
