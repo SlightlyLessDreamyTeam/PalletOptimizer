@@ -236,9 +236,6 @@ namespace PackMan.Migrations
                     b.Property<int>("Length")
                         .HasColumnType("int");
 
-                    b.Property<bool>("RequireSpecialPallet")
-                        .HasColumnType("bit");
-
                     b.Property<int>("Rotate")
                         .HasColumnType("int");
 
@@ -254,6 +251,9 @@ namespace PackMan.Migrations
                         .HasColumnType("int");
 
                     b.Property<int>("Width")
+                        .HasColumnType("int");
+
+                    b.Property<int>("palletType")
                         .HasColumnType("int");
 
                     b.HasKey("ElementId");
