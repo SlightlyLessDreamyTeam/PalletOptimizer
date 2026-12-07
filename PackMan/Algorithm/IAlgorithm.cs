@@ -3,7 +3,7 @@ using PackMan.Models;
 namespace PackMan.Algorithm {
   public interface IAlgorithm {
 
-    public List<Element> ManuelHandling {get; init; }
+    public List<Element> ManuelHandling {get; set;}
 
     //Vi burde omnavngive dette til andet end algoritme??
 
