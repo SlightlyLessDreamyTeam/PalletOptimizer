@@ -6,7 +6,7 @@ namespace PackMan.Algorithm {
   public class Placement : IAlgorithm {
     int _elementsPrPallet = 5;
     IPalletRepository _palletRepository;
-    public List<Element> ManuelHandling { get; init; } = [];
+    public List<Element> ManuelHandling { get; set; } = [];
 
     public List<Element> SortElements(List<Element> elements) {
       return elements;
@@ -55,7 +55,7 @@ namespace PackMan.Algorithm {
       }
 
     }
-    
+
       return result;
     }
     public Boolean CanAdd(Pallet pallet, List<Element> current, Element candidate) {
@@ -92,6 +92,6 @@ namespace PackMan.Algorithm {
       throw new NotImplementedException();
     }
 
-  
+
   }
 }
