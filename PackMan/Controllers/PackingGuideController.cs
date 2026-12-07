@@ -8,9 +8,13 @@ namespace PackMan.Controllers;
 public class PackingGuideController : Controller {
 
   public readonly IOrderRepository _orderRepository;
+  private readonly IPalletRepository _palletRepository;
 
-  public PackingGuideController(IOrderRepository orderRepository) {
+
+  public PackingGuideController(IOrderRepository orderRepository, IPalletRepository palletRepository) {
     _orderRepository = orderRepository;
+    _palletRepository = palletRepository;
+
   }
 
   public IActionResult PackingGuide(int id) {
@@ -20,7 +24,7 @@ public class PackingGuideController : Controller {
 
     Console.WriteLine("elementer i order er " + order.Elements.Count);
 
-    IAlgorithm palletPackingPlanGenerator = new Sorting();
+    IAlgorithm palletPackingPlanGenerator = new PackingGuideGenerator(_palletRepository);
 
     List<(int, List<Element>)> result = palletPackingPlanGenerator.Run(order.Elements.ToList());
 
