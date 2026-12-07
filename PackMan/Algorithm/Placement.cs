@@ -48,10 +48,10 @@ namespace PackMan.Algorithm {
 
         //Lukket pallen hvis pallen er fuld
         if (currentPallet != null) {
-
-        result.Add((currentPallet.Id, currentElements));
-
-        currentPallet = newPallet;
+          
+          result.Add((currentPallet.Id, currentElements));
+          currentElements = new List<Element>();
+          currentPallet = newPallet;
       }
 
     }

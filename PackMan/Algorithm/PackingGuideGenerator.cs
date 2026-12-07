@@ -61,21 +61,28 @@ namespace PackMan.Algorithm {
         if (currentPallet != null && CanAdd(currentPallet, currentElements, element)) {
           currentElements.Add(element);
           continue; //continue, fordi så tjekker den den næste, om den kan lukkes med det samme.
-        }
+        } else {
+            ManuelHandling.Add(element);
+            Console.WriteLine($"Element {element.ElementId} could not be placed on any pallet and has been added to manual handling.");
+          }
+        
 
-        if (newPallet == null) {
-          ManuelHandling.Add(element);
-        }
+        
 
         //Lukket pallen hvis pallen er fuld
         if (currentPallet != null) {
 
         result.Add((currentPallet.Id, currentElements));
-
+        currentElements = new List<Element>();
         currentPallet = newPallet;
+        
       }
-
+        Console.WriteLine(ManuelHandling.Count);
     }
+
+      if (currentPallet != null && currentElements.Count > 0) {
+        result.Add((currentPallet.Id, currentElements));
+      }
 
       return result;
     }
