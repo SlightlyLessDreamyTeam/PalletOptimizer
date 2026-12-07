@@ -3,16 +3,18 @@ using PackMan.Models;
 namespace PackMan.Algorithm;
 
 public class Sorting : IAlgorithm {
-  public List<Element> ManuelHandeling {get; init; }
+  public List<Element> ManuelHandling {get; set; }
 
   public List<Element> SortElements(List<Element> elements) {
     List<List<Element>> result = new List<List<Element>>();
 
 
-    // Først roteres relevante elementer som skal roteres
-    //TODO: rotere alle elementer så de står på den korteste side for at spare pallemeter? - så skal oversize håndteres af placeres på paller og interface skal ændres, så den har maluelhåndteringsliste
+    // Først roteres elemeneter som skal roteres - forcedRotation og elementer står på korteste side
     foreach (var element in elements) {
       if (element.Rotate == Element.RotateableEnum.forcedRotation) {
+        (element.Width, element.Height) = (element.Height, element.Width);
+      }
+      else if (element.Height > element.Width) {
         (element.Width, element.Height) = (element.Height, element.Width);
       }
     }
@@ -35,6 +37,9 @@ public class Sorting : IAlgorithm {
 
   public List<(int PalleTypeId, List<Element>)> Run(List<Element> elements)
   {
+    //Testanvendelse
+    ManuelHandling = elements;
+
     List<(int PalleTypeId, List<Element> Elements)> result = new();
 
     int palletTypeId = 7;
