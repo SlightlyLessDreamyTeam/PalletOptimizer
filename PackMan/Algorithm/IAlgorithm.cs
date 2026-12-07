@@ -3,8 +3,7 @@ using PackMan.Models;
 namespace PackMan.Algorithm {
   public interface IAlgorithm {
 
-    //public List<Element> ManuelHandeling {get; set;}
-    //denne kan sørge for at vi ikke skal overføre manuelHåndtering mellem dele af algoritmen, dog hører den kun til i Placelements så IDK??
+    public List<Element> ManuelHandeling {get; init; }
 
     //Vi burde omnavngive dette til andet end algoritme??
 

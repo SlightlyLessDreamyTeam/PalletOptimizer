@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using PackMan.Algorithm;
 using PackMan.Models;
 using PackMan.Repositories;
 
@@ -13,7 +14,16 @@ public class PackingGuideController : Controller {
   }
 
   public IActionResult PackingGuide(int id) {
-    Order order = _orderRepository.GetOrderById(id);  
-    return View(order);
+    Order order = _orderRepository.GetOrderByIdWithElements(id);
+
+    ViewData["OrderNumber"] = order.TransportOrderId;
+
+    Console.WriteLine("elementer i order er " + order.Elements.Count);
+
+    IAlgorithm palletPackingPlanGenerator = new Sorting();
+
+    ViewData["ManuelHandelingList"] = palletPackingPlanGenerator.ManuelHandeling;
+
+    return View(palletPackingPlanGenerator.Run(order.Elements.ToList()));
   }
 }

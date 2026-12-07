@@ -1,3 +1,5 @@
+@model List<(int PalleTypeId, List<Element> Elements)>
+
 @{
   ViewData["Title"] = "PackingGuide";
 }
@@ -7,5 +9,32 @@
 </div>
 
 <div>
-  <h2>Pakkeguide for Order @Model.TransportOrderId</h2>
+  <h2>Pakkeguide for Order @ViewData["OrderNumber"]</h2>
 </div>
+
+<div>
+  <table class="table">
+    <thead>
+    <tr>
+      <th>PalletTypeId</th>
+      <th>Elementer</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    @foreach (var entry in Model)
+    {
+      <tr>
+        <td>@entry.PalleTypeId</td>
+        <td>
+          @foreach (Element element in entry.Elements)
+          {
+            <span>@element.ElementId</span><br />
+          }
+        </td>
+      </tr>
+    }
+    </tbody>
+  </table>
+</div>
+

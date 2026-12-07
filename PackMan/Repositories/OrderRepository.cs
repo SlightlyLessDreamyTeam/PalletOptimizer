@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using PackMan.Data;
 using PackMan.Models;
 
@@ -18,6 +19,11 @@ namespace PackMan.Repositories {
       return _context.Orders.FirstOrDefault(o => o.TransportOrderId == id);
     }
 
+    public Order? GetOrderByIdWithElements(int id) {
+      return _context.Orders
+        .Include(o => o.Elements)
+        .FirstOrDefault(o => o.TransportOrderId == id);
+    }
     public bool AddOrder(Order order) {
       try {
         _context.Orders.Add(order);
