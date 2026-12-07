@@ -20,9 +20,10 @@ public class PackingGuideController : Controller {
 
     Console.WriteLine("elementer i order er " + order.Elements.Count);
 
-    //Vi burde gøre generering af pallepakningsplan til en funktion tilhørende order eller er det mere objektorienteret end MVC?
-    IAlgorithm PalletPackingPlanGenerator = new Sorting();
+    IAlgorithm palletPackingPlanGenerator = new Sorting();
 
-    return View(PalletPackingPlanGenerator.Run(order.Elements.ToList()));
+    ViewData["ManuelHandelingList"] = palletPackingPlanGenerator.ManuelHandeling;
+
+    return View(palletPackingPlanGenerator.Run(order.Elements.ToList()));
   }
 }
