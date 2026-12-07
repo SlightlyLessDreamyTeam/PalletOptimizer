@@ -22,8 +22,10 @@ public class PackingGuideController : Controller {
 
     IAlgorithm palletPackingPlanGenerator = new Sorting();
 
-    ViewData["ManuelHandelingList"] = palletPackingPlanGenerator.ManuelHandeling;
+    List<(int, List<Element>)> result = palletPackingPlanGenerator.Run(order.Elements.ToList());
 
-    return View(palletPackingPlanGenerator.Run(order.Elements.ToList()));
+    ViewData["ManuelHandlingList"] = palletPackingPlanGenerator.ManuelHandling;
+
+    return View(result);
   }
 }

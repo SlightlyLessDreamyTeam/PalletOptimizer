@@ -1,4 +1,5 @@
-@model List<(int PalleTypeId, List<Element> Elements)>
+@model List<(int PalletTypeId, List<Element> Elements)>
+@using System.Collections.Generic
 
 @{
   ViewData["Title"] = "PackingGuide";
@@ -25,7 +26,7 @@
     @foreach (var entry in Model)
     {
       <tr>
-        <td>@entry.PalleTypeId</td>
+        <td>@entry.PalletTypeId</td>
         <td>
           @foreach (Element element in entry.Elements)
           {
@@ -34,6 +35,15 @@
         </td>
       </tr>
     }
+    <tr>
+      <td>Manuel Håndtering</td>
+      <td>
+        @foreach (Element element in (IEnumerable<Element>)ViewData["ManuelHandlingList"])
+        {
+          <span>@element.ElementId</span><br />
+        }
+      </td>
+    </tr>
     </tbody>
   </table>
 </div>
