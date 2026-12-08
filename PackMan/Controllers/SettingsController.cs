@@ -17,12 +17,16 @@ public class SettingsController : Controller {
 
   public IActionResult Settings(int id) {
     Order order = _orderRepository.GetOrderById(id);
+    if (order is null) {
+      return NotFound();
+    }
+
     Settings settings = _settingsRepository.GetSettingsById(order.SettingsId);
 
     Console.WriteLine($"OrderId: {order.TransportOrderId}");
     Console.WriteLine($"SettingsId: {order.SettingsId}");
 
-    if (settings == null) {
+    if (settings is null) {
       Console.WriteLine("Settings blev ikke fundet");
       return NotFound();
     }
