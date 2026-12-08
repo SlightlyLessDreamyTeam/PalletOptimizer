@@ -31,10 +31,15 @@ public class LoginController : Controller {
     }
 
     var result = await _signInManager.PasswordSignInAsync(
-      model.Email, model.Password, model.RememberMe, lockoutOnFailure: false);
+      model.Email, model.Password, model.RememberMe, lockoutOnFailure: true);
 
     if (result.Succeeded) {
       return RedirectToAction("Orders", "Orders");
+    }
+
+    if (result.IsLockedOut) {
+      ModelState.AddModelError(string.Empty, "For mange forsøg. Prøv igen om 5 minutter.");
+      return View(model);
     }
 
     ModelState.AddModelError(string.Empty, "Forkert e-mail eller adgangskode");
