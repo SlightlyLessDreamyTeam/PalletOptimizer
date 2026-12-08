@@ -35,21 +35,21 @@ namespace PackMan.Algorithm {
           case 3:
             reorderedElements = [
               pallet.Item2[0],
-              pallet.Item2[4],
-              pallet.Item2[2]
+              pallet.Item2[2],
+              pallet.Item2[1]
             ];
             break;
 
           case 2:
             reorderedElements = [
-              pallet.Item2[1],
-              pallet.Item2[3]
+              pallet.Item2[0],
+              pallet.Item2[1]
             ];
             break;
 
           case 1:
             reorderedElements = [
-              pallet.Item2[2]
+              pallet.Item2[0]
            ];
             break;
 
