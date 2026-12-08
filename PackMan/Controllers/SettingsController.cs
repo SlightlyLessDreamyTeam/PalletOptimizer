@@ -40,6 +40,10 @@ public class SettingsController : Controller {
   [HttpPost]
   public IActionResult Settings(SettingsViewModel model) {
 
+    if (!ModelState.IsValid) {
+      return View(model);
+    }
+
     Settings settings = _settingsRepository.GetSettingsById(model.Id);
     if (settings is null) {
       return NotFound();
