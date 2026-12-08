@@ -112,14 +112,75 @@ namespace PackMan.Algorithm {
       return true;
     }
 
-    public List<(int PalleTypeId, List<Element>)> ReorderElements(List<(int PalleTypeId, List<Element>)> elements) {
-      throw new NotImplementedException();
+    public List<(int PalleTypeId, List<Element>)> ReorderElements(
+     List<(int PalleTypeId, List<Element>)> pallets) {
+
+      var reorderedPallets = new List<(int PalleTypeId, List<Element>)>();
+
+      foreach (var pallet in pallets) {
+
+        List<Element> reorderedElements;
+
+        switch (pallet.Item2.Count) {
+
+          case 5:
+            reorderedElements = [
+              pallet.Item2[0], // P1
+              pallet.Item2[4], // P2
+              pallet.Item2[1], // P3
+              pallet.Item2[3], // P4
+              pallet.Item2[2]  // P5
+            ];
+            break;
+
+          case 4:
+            reorderedElements = [
+              pallet.Item2[0],
+              pallet.Item2[4],
+              pallet.Item2[1],
+              pallet.Item2[3]
+            ];
+            break;
+
+          case 3:
+            reorderedElements = [
+              pallet.Item2[0],
+              pallet.Item2[2],
+              pallet.Item2[1]
+            ];
+            break;
+
+          case 2:
+            reorderedElements = [
+              pallet.Item2[0],
+              pallet.Item2[1]
+            ];
+            break;
+
+          case 1:
+            reorderedElements = [
+              pallet.Item2[0]
+           ];
+            break;
+
+          default:
+            reorderedElements = pallet.Item2;
+            break;
+        }
+        reorderedPallets.Add((pallet.Item1, reorderedElements));
+      }
+      return reorderedPallets;
     }
 
     public List<(int PalleTypeId, List<Element>)> Run(List<Element> elements) {
-      return PlaceElements(SortElements(elements));
+      var sortedElements = SortElements(elements);
+
+      var pallets = PlaceElements(sortedElements);
+
+      var reorderedPallets = ReorderElements(pallets);
+
+      return reorderedPallets;
+      //return PlaceElements(SortElements(elements));
     }
-
-
   }
 }
