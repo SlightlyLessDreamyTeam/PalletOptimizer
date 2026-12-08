@@ -5,6 +5,7 @@ using PackMan.Repositories;
 namespace PackMan.Algorithm {
   public class PackingGuideGenerator : IAlgorithm {
     private readonly IPalletRepository _palletRepository;
+    private Settings settings;
 
     public PackingGuideGenerator(IPalletRepository palletRepository) {
       _palletRepository = palletRepository;
@@ -65,9 +66,9 @@ namespace PackMan.Algorithm {
             ManuelHandling.Add(element);
             Console.WriteLine($"Element {element.ElementId} could not be placed on any pallet and has been added to manual handling.");
           }
-        
 
-        
+
+
 
         //Lukket pallen hvis pallen er fuld
         if (currentPallet != null) {
@@ -75,7 +76,7 @@ namespace PackMan.Algorithm {
         result.Add((currentPallet.Id, currentElements));
         currentElements = new List<Element>();
         currentPallet = newPallet;
-        
+
       }
         Console.WriteLine(ManuelHandling.Count);
     }
@@ -172,8 +173,9 @@ namespace PackMan.Algorithm {
       return reorderedPallets;
     }
 
-    public List<(int PalleTypeId, List<Element>)> Run(List<Element> elements) {
-      var sortedElements = SortElements(elements);
+    public List<(int PalleTypeId, List<Element>)> Run(Order order) {
+      settings = order.Settings;
+      var sortedElements = SortElements(order.Elements.ToList());
 
       var pallets = PlaceElements(sortedElements);
 
