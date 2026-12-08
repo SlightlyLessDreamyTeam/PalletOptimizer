@@ -5,6 +5,7 @@ using PackMan.Repositories;
 namespace PackMan.Algorithm {
   public class PackingGuideGenerator : IAlgorithm {
     private readonly IPalletRepository _palletRepository;
+    private Settings settings;
 
     public PackingGuideGenerator(IPalletRepository palletRepository) {
       _palletRepository = palletRepository;
@@ -18,10 +19,10 @@ namespace PackMan.Algorithm {
       // Først roteres elemeneter som skal roteres - forcedRotation og elementer står på korteste side
       foreach (var element in elements) {
         if (element.Rotate == Element.RotateableEnum.forcedRotation) {
-          (element.Width, element.Height) = (element.Height, element.Width);
+          (element.Length, element.Height) = (element.Height, element.Length);
         }
-        else if (element.Height > element.Width) {
-          (element.Width, element.Height) = (element.Height, element.Width);
+        else if (element.Height > element.Length && element.Weight < settings.RotateMaxKg) {
+          (element.Length, element.Height) = (element.Height, element.Length);
         }
       }
 
@@ -29,7 +30,7 @@ namespace PackMan.Algorithm {
       return elements
         .OrderBy(e => e.palletType)
         .ThenBy(e => e.Height)
-        .ThenBy(e => e.Width)
+        .ThenBy(e => e.Length)
         .ToList();
     }
 
@@ -63,11 +64,7 @@ namespace PackMan.Algorithm {
           continue; //continue, fordi så tjekker den den næste, om den kan lukkes med det samme.
         } else {
             ManuelHandling.Add(element);
-            Console.WriteLine($"Element {element.ElementId} could not be placed on any pallet and has been added to manual handling.");
-          }
-        
-
-        
+        }
 
         //Lukket pallen hvis pallen er fuld
         if (currentPallet != null) {
@@ -75,9 +72,8 @@ namespace PackMan.Algorithm {
         result.Add((currentPallet.Id, currentElements));
         currentElements = new List<Element>();
         currentPallet = newPallet;
-        
+
       }
-        Console.WriteLine(ManuelHandling.Count);
     }
 
       if (currentPallet != null && currentElements.Count > 0) {
@@ -87,7 +83,7 @@ namespace PackMan.Algorithm {
       return result;
     }
     private Boolean CanAdd(Pallet pallet, List<Element> current, Element candidate) {
-      int _elementsPrPallet = 5;
+      int _elementsPrPallet = settings.MaxPalletPlaces;
 
       //Passer palletype til elementerne
       if (pallet.palletType.ToString() != candidate.palletType.ToString())
@@ -103,7 +99,7 @@ namespace PackMan.Algorithm {
       //Max højde
 
       //For lang
-      if (candidate.Length > pallet.Length + pallet.Overhang) return false;
+      if (candidate.Length > pallet.Length + pallet.Overhang - settings.EndPlate) return false;
 
       //For bred inkl luft
       int totalWidth = current.Sum(e => e.Width) + candidate.Width + (pallet.AirBetweenElements * current.Count);
@@ -172,8 +168,9 @@ namespace PackMan.Algorithm {
       return reorderedPallets;
     }
 
-    public List<(int PalleTypeId, List<Element>)> Run(List<Element> elements) {
-      var sortedElements = SortElements(elements);
+    public List<(int PalleTypeId, List<Element>)> Run(Order order) {
+      settings = order.Settings;
+      var sortedElements = SortElements(order.Elements.ToList());
 
       var pallets = PlaceElements(sortedElements);
 
