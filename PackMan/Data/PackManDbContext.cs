@@ -24,8 +24,12 @@ namespace PackMan.Data {
       modelBuilder.Entity<Order>(entity =>
       {
         entity.HasKey(o => o.TransportOrderId);
-        entity.HasMany(o => o.Elements).WithOne(e => e.Order).HasForeignKey(e => e.TransportOrderId);
-        entity.HasOne(o => o.Settings).WithOne(s => s.Order).HasForeignKey<Settings>(o => o.TransportOrderId);
+        entity.HasMany(o => o.Elements)
+              .WithOne(e => e.Order)
+              .HasForeignKey(e => e.TransportOrderId);
+        entity.HasOne(o => o.Settings)
+              .WithOne(s => s.Order)
+              .HasForeignKey<Order>(o => o.SettingsId).IsRequired();
         entity.Property(o => o.RefOrderId).IsRequired();
       });
 
