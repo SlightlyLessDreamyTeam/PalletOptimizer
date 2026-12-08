@@ -81,7 +81,7 @@ public class ImportController : Controller {
                 ignoreCase: true);
             continue;
 
-          case "PalletType":
+          case "palletType":
             currentElement!.palletType =
               Enum.Parse<Element.PalletType>(
                 reader.ReadElementContentAsString());
