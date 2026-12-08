@@ -11,7 +11,7 @@
 
 <div class="Row">
     <div class="Col-md-6">
-        <form asp-controller="Settings" asp-action="Settings" method="get">
+        <form asp-controller="Settings" asp-action="Settings" method="post">
 
             <div class="form-group mb-3">
                 <label asp-for="MaxPalletPlaces" class="control-label">Max antal pladser</label>
@@ -32,7 +32,7 @@
             </div>
 
             <button type="submit" class="btn btn-primary">Gem</button>
-            <a asp-action="Orders" class="btn btn-secondary">Annullér</a>
+            <a asp-controller="Orders" asp-action="Orders" class="btn btn-secondary">Annullér</a>
 
         </form>
     </div>

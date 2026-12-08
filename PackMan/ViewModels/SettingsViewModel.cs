@@ -12,6 +12,5 @@ namespace PackMan.ViewModels {
     public int EndPlate { get; set; } = 30;
 
     public int Id { get; set; }
-    public int TransportOrderId { get; set; }
   }
 }

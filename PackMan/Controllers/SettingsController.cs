@@ -23,9 +23,6 @@ public class SettingsController : Controller {
 
     Settings settings = _settingsRepository.GetSettingsById(order.SettingsId);
 
-    Console.WriteLine($"OrderId: {order.TransportOrderId}");
-    Console.WriteLine($"SettingsId: {order.SettingsId}");
-
     if (settings is null) {
       Console.WriteLine("Settings blev ikke fundet");
       return NotFound();
@@ -33,12 +30,30 @@ public class SettingsController : Controller {
 
     SettingsViewModel model = new SettingsViewModel {
       Id = settings.Id,
-      TransportOrderId = order.TransportOrderId,
       MaxPalletPlaces = settings.MaxPalletPlaces,
       RotateMaxKg = settings.RotateMaxKg,
       EndPlate = settings.EndPlate
     };
     return View(model);
+  }
+
+  [HttpPost]
+  public IActionResult Settings(SettingsViewModel model) {
+
+    Settings settings = _settingsRepository.GetSettingsById(model.Id);
+    if (settings is null) {
+      return NotFound();
+    }
+
+    settings.MaxPalletPlaces = model.MaxPalletPlaces;
+    settings.RotateMaxKg = model.RotateMaxKg;
+    settings.EndPlate = model.EndPlate;
+
+    _settingsRepository.UpdateSettings(settings);
+
+    TempData["Message"] = $"Settings til order: {model.Id} er blevet opdateret";
+
+    return RedirectToAction("Orders",  "Orders");
   }
 
 }
