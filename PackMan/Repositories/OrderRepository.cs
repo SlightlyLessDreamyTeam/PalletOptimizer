@@ -19,9 +19,10 @@ namespace PackMan.Repositories {
       return _context.Orders.FirstOrDefault(o => o.TransportOrderId == id);
     }
 
-    public Order? GetOrderByIdWithElements(int id) {
+    public Order? GetOrderByIdWithElementsAndSettings(int id) {
       return _context.Orders
         .Include(o => o.Elements)
+        .Include(o =>o.Settings)
         .FirstOrDefault(o => o.TransportOrderId == id);
     }
     public bool AddOrder(Order order) {

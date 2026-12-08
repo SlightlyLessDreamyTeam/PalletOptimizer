@@ -16,7 +16,7 @@ namespace PackMan.Algorithm {
     //Burde tage en order som parameter for seperation of concerns
     //hvis vi reelt skal lave et int3erface som abstraherer funktionaliteten væk, burde vi kun have run som en påkrævet metode
     //måke returnere run skal returnere en liste med to lister, altså manuelHandeling og liste med paller samt liste emd elementer
-   public List<(int PalleTypeId, List<Element>)> Run (List<Element> elements);
+   public List<(int PalleTypeId, List<Element>)> Run (Order order);
 
   }
 }

@@ -18,7 +18,7 @@ public class PackingGuideController : Controller {
   }
 
   public IActionResult PackingGuide(int id) {
-    Order order = _orderRepository.GetOrderByIdWithElements(id);
+    Order order = _orderRepository.GetOrderByIdWithElementsAndSettings(id);
 
     ViewData["OrderNumber"] = order.TransportOrderId;
 
@@ -26,7 +26,7 @@ public class PackingGuideController : Controller {
 
     IAlgorithm palletPackingPlanGenerator = new PackingGuideGenerator(_palletRepository);
 
-    List<(int, List<Element>)> result = palletPackingPlanGenerator.Run(order.Elements.ToList());
+    List<(int, List<Element>)> result = palletPackingPlanGenerator.Run(order);
 
     ViewData["ManuelHandlingList"] = palletPackingPlanGenerator.ManuelHandling;
 

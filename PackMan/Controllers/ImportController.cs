@@ -126,8 +126,9 @@ public class ImportController : Controller {
           currentElement = null;
         }
 
-        if (reader.Name == "Order" &&
-            currentOrder != null) {
+        if (reader.Name == "Order" &&currentOrder != null) {
+          Settings settings = new Settings();
+          currentOrder.Settings = settings;
 
           if (!_repository.AddOrder(currentOrder)) {
             return false;
