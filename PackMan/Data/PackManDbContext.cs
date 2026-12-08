@@ -15,6 +15,7 @@ namespace PackMan.Data {
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<Pallet> Pallets => Set<Pallet>();
     public DbSet<Element> Elements => Set<Element>();
+    public DbSet<Settings> Settings => Set<Settings>();
 
 
     protected override void OnModelCreating(ModelBuilder modelBuilder) {
