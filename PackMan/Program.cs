@@ -39,10 +39,11 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<IPalletRepository, PalletRepository>();
 builder.Services.AddScoped<IElementRepository, ElementRepository>();
+builder.Services.AddScoped<ISettingsRepository, SettingsRepository>();
 
 var app = builder.Build();
 
-//DETTE ER EN TEST PERSON. 
+//DETTE ER EN TEST PERSON.
 if (app.Environment.IsDevelopment()) {
   using var scope = app.Services.CreateScope();
   var userManager = scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>();

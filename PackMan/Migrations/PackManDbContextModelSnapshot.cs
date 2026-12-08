@@ -274,6 +274,9 @@ namespace PackMan.Migrations
                     b.Property<int>("RefOrderId")
                         .HasColumnType("int");
 
+                    b.Property<int>("SettingsId")
+                        .HasColumnType("int");
+
                     b.HasKey("TransportOrderId");
 
                     b.ToTable("Orders");
@@ -325,6 +328,34 @@ namespace PackMan.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Pallets");
+                });
+
+            modelBuilder.Entity("PackMan.Models.Settings", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("EndPlate")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MaxPalletPlaces")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RotateMaxKg")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TransportOrderId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TransportOrderId")
+                        .IsUnique();
+
+                    b.ToTable("Settings");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -389,9 +420,22 @@ namespace PackMan.Migrations
                     b.Navigation("Order");
                 });
 
+            modelBuilder.Entity("PackMan.Models.Settings", b =>
+                {
+                    b.HasOne("PackMan.Models.Order", "Order")
+                        .WithOne("Settings")
+                        .HasForeignKey("PackMan.Models.Settings", "TransportOrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Order");
+                });
+
             modelBuilder.Entity("PackMan.Models.Order", b =>
                 {
                     b.Navigation("Elements");
+
+                    b.Navigation("Settings");
                 });
 #pragma warning restore 612, 618
         }
