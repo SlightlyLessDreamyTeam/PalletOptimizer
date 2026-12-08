@@ -24,25 +24,20 @@ namespace PackMan.Data {
       {
         entity.HasKey(o => o.TransportOrderId);
         entity.HasMany(o => o.Elements).WithOne(e => e.Order).HasForeignKey(e => e.TransportOrderId);
+        entity.HasOne(o => o.Settings).WithOne(s => s.Order).HasForeignKey<Settings>(o => o.TransportOrderId);
         entity.Property(o => o.RefOrderId).IsRequired();
       });
 
-      // Relationen mellem Order og Element
-     // modelBuilder.Entity<Order>()
+      modelBuilder.Entity<Settings>()
+        .HasKey(s => s.Id);
 
+      // Begrænsninger på Element
+      modelBuilder.Entity<Settings>(entity => {
+        entity.Property(s => s.MaxPalletPlaces).IsRequired();
+        entity.Property(s => s.RotateMaxKg).IsRequired();
+        entity.Property(s => s.EndPlate).IsRequired();
 
-
-
-      // Begrænsninger på Order
-     //modelBuilder.Entity<Order>()
-                               // NOT NULL
-
-
-      // Seed Data
-      /*modelBuilder.Entity<Customer>().HasData(
-        new Customer { Id = 1, Name = "John Doe" },
-        new Customer { Id = 2, Name = "Jane Doe" }
-      );*/
+      });
 
       modelBuilder.Entity<Element>()
         .HasKey(e => e.ElementId);
