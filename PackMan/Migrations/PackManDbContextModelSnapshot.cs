@@ -279,6 +279,9 @@ namespace PackMan.Migrations
 
                     b.HasKey("TransportOrderId");
 
+                    b.HasIndex("SettingsId")
+                        .IsUnique();
+
                     b.ToTable("Orders");
                 });
 
@@ -347,13 +350,7 @@ namespace PackMan.Migrations
                     b.Property<int>("RotateMaxKg")
                         .HasColumnType("int");
 
-                    b.Property<int>("TransportOrderId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
-
-                    b.HasIndex("TransportOrderId")
-                        .IsUnique();
 
                     b.ToTable("Settings");
                 });
@@ -420,22 +417,25 @@ namespace PackMan.Migrations
                     b.Navigation("Order");
                 });
 
-            modelBuilder.Entity("PackMan.Models.Settings", b =>
+            modelBuilder.Entity("PackMan.Models.Order", b =>
                 {
-                    b.HasOne("PackMan.Models.Order", "Order")
-                        .WithOne("Settings")
-                        .HasForeignKey("PackMan.Models.Settings", "TransportOrderId")
+                    b.HasOne("PackMan.Models.Settings", "Settings")
+                        .WithOne("Order")
+                        .HasForeignKey("PackMan.Models.Order", "SettingsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Order");
+                    b.Navigation("Settings");
                 });
 
             modelBuilder.Entity("PackMan.Models.Order", b =>
                 {
                     b.Navigation("Elements");
+                });
 
-                    b.Navigation("Settings");
+            modelBuilder.Entity("PackMan.Models.Settings", b =>
+                {
+                    b.Navigation("Order");
                 });
 #pragma warning restore 612, 618
         }

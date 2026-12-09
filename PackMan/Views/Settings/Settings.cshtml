@@ -1,3 +1,6 @@
+@model PackMan.ViewModels.SettingsViewModel;
+
+
 @{
   ViewData["Title"] = "Settings";
 }
@@ -6,6 +9,31 @@
   <h1>Velkommen til PackMan-Settings</h1>
 </div>
 
-<div>
-  <h2>Settings for order @Model.TransportOrderId</h2>
+<div class="Row">
+    <div class="Col-md-6">
+        <form asp-controller="Settings" asp-action="Settings" method="post">
+
+            <div class="form-group mb-3">
+                <label asp-for="MaxPalletPlaces" class="control-label">Max antal pladser</label>
+                <input asp-for="MaxPalletPlaces" class="form-control" />
+                <span asp-validation-for="MaxPalletPlaces" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="RotateMaxKg" class="control-label">Max vægt for rotation</label>
+                <input asp-for="RotateMaxKg" class="form-control" />
+                <span asp-validation-for="RotateMaxKg" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="EndPlate" class="control-label">Endeplade tykkelse</label>
+                <input asp-for="EndPlate" class="form-control" />
+                <span asp-validation-for="EndPlate" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Gem</button>
+            <a asp-controller="Orders" asp-action="Orders" class="btn btn-secondary">Annullér</a>
+
+        </form>
+    </div>
 </div>
